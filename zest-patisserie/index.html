@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zes't Pâtisserie Palmeraie · Abidjan</title>
-<meta name="description" content="Zes't Pâtisserie Palmeraie, Abidjan : viennoiseries, pâtisseries, jus frais et cafés. Sur place, à emporter et en livraison. Ouvert jusqu'à 21:00.">
+<meta name="description" content="Zes't Pâtisserie Palmeraie, Abidjan : viennoiseries, tartes, bûches, mignardises salées et gâteaux sur mesure. Sur place, à emporter et en livraison. Ouvert jusqu'à 21:00.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -25,7 +25,10 @@ img,svg{display:block}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
   padding:18px clamp(18px,4vw,56px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
 .nav.solid{background:rgba(251,246,239,.92);backdrop-filter:blur(12px);color:#2a1a12;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.logo{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:-.5px;display:flex;align-items:baseline;gap:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:66px;width:auto;margin:-10px 0}
+.logo .lg-g{display:none}
+.nav.solid .logo .lg-w{display:none}.nav.solid .logo .lg-g{display:block}
 .logo small{font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;opacity:.75}
 .nav ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}
 .nav ul a{opacity:.85;transition:opacity .2s}
@@ -50,7 +53,9 @@ img,svg{display:block}
 .stage{position:absolute;left:50%;top:50%;width:min(46vw,560px);aspect-ratio:1;transform:translate(-50%,-52%);pointer-events:none}
 .stage .halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 65%)}
 .product{position:absolute;inset:0;display:grid;place-items:center;transition:transform .9s var(--ease),opacity .7s var(--ease)}
-.product svg{width:92%;height:auto;filter:drop-shadow(0 40px 40px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
+.frame{width:64%;aspect-ratio:4/5;border-radius:999px 999px 30px 30px;overflow:hidden;border:7px solid rgba(255,255,255,.92);
+  box-shadow:0 50px 70px -20px rgba(0,0,0,.55);animation:bob 6s ease-in-out infinite;background:#fff}
+.frame img{width:100%;height:100%;object-fit:cover}
 .product.enter{transform:translateX(60%) rotate(18deg) scale(.6);opacity:0}
 .product.leave{transform:translateX(-60%) rotate(-18deg) scale(.6);opacity:0}
 .product.enter.rev{transform:translateX(-60%) rotate(-18deg) scale(.6)}
@@ -89,9 +94,9 @@ img,svg{display:block}
 
 .picker{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:4}
 .thumbs{display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(0,0,0,.18);backdrop-filter:blur(10px)}
-.thumb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);border:2px solid transparent;
+.thumb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;overflow:hidden;border:2px solid rgba(255,255,255,.25);
   transition:transform .3s,border-color .3s,box-shadow .3s}
-.thumb svg{width:78%;height:auto}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .thumb:hover{transform:translateY(-4px)}
 .thumb.on{border-color:#fff;transform:translateY(-6px) scale(1.08);box-shadow:0 10px 22px rgba(0,0,0,.3)}
 .arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:18px;transition:background .2s}
@@ -106,9 +111,9 @@ img,svg{display:block}
 /* ---------- SECTIONS ---------- */
 section.block{padding:110px clamp(18px,5vw,80px)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
-.kicker{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#b0632a}
+.kicker{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2f6b4f}
 h2{font-family:var(--serif);font-weight:600;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.02em;margin-top:12px}
-h2 em{font-weight:500;color:#b0632a}
+h2 em{font-weight:500;color:#2f6b4f}
 .lead{max-width:440px;line-height:1.7;color:#6b5546}
 
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ead9c6;border-block:1px solid #ead9c6}
@@ -118,25 +123,34 @@ h2 em{font-weight:500;color:#b0632a}
 .strip span{font-size:13px;color:#7a6455}
 
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{position:relative;border-radius:26px;overflow:hidden;min-height:300px;padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+.card{position:relative;border-radius:26px;overflow:hidden;min-height:380px;padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
   background:radial-gradient(110% 90% at 70% 40%,var(--b2),var(--b1));text-align:left;transition:transform .4s var(--ease),box-shadow .4s}
 .card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 30px 50px -20px rgba(60,25,5,.45)}
-.card .art{position:absolute;right:-6%;top:6%;width:66%;transition:transform .6s var(--ease)}
-.card:hover .art{transform:scale(1.08) rotate(-6deg)}
-.card .art svg,.card .art img{width:100%;height:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))}
-.product img{width:86%;height:auto;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
-.thumb img{width:82%;height:82%;object-fit:contain}
+.card .art{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.card .art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,.05) 50%,var(--b1) 100%)}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card:hover .art{transform:scale(1.06)}
 .price{display:inline-block;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:30px}
 .price:empty{display:none}
 .card .cprice{position:relative;font-family:var(--serif);font-weight:600;font-size:20px;margin-top:6px}
 .card .ghost-word{position:absolute;left:18px;bottom:-14px;font-family:var(--serif);font-weight:800;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.18);pointer-events:none}
 .card small{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.8;position:relative}
-.card h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:32px;line-height:1;position:relative;max-width:60%}
+.card h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:34px;line-height:1;position:relative}
 .card .go{position:relative;align-self:flex-start;font-size:13px;font-weight:800;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:12px}
 .card.popular:after{content:"Populaire";position:absolute;top:22px;right:22px;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;background:#fff;color:#2a1a12;letter-spacing:.5px}
 
+.crea{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.crea figure{position:relative;border-radius:26px;overflow:hidden;background:#eadccf}
+.crea figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.crea figure:hover img{transform:scale(1.05)}
+.crea figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a1a12}
+.crea .big{grid-row:span 2}
+.crea .txt{grid-column:span 2;border-radius:26px;background:#2f5d45;color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.crea .txt h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.05}
+.crea .txt h3 em{color:#f0dc6e;font-weight:500}
+.crea .txt p{opacity:.85;line-height:1.65;max-width:520px}
 .reviews{background:#2a1a12;color:#fbf6ef}
-.reviews .kicker{color:#f0b46f}.reviews h2 em{color:#f0b46f}.reviews .lead{color:#cdb9a8}
+.reviews .kicker{color:#e8cf5a}.reviews h2 em{color:#e8cf5a}.reviews .lead{color:#cdb9a8}
 .rev-wrap{display:grid;grid-template-columns:320px 1fr;gap:28px}
 .score{border-radius:26px;padding:34px;background:linear-gradient(160deg,#c47a38,#7a3d14)}
 .score b{font-family:var(--serif);font-size:110px;font-weight:600;line-height:.9;display:block}
@@ -202,7 +216,11 @@ footer .logo{color:#2a1a12}
   .arrow{display:none}
   .thumb{width:44px;height:44px}
   .thumbs{gap:6px;padding:6px}
-  .strip,.menu-grid,.rev-list,.info-grid{grid-template-columns:1fr}
+  .strip,.menu-grid,.rev-list,.info-grid,.crea{grid-template-columns:1fr}
+  .crea{grid-template-rows:none}.crea figure{height:300px}.crea .big{grid-row:auto;height:420px}.crea .txt{grid-column:auto}
+  .logo img{height:54px}
+  .frame{width:80%}
+  .stage{bottom:100px}
   section.block{padding:80px 20px}
 }
 @media (min-width:761px) and (max-width:1100px){
@@ -216,9 +234,10 @@ footer .logo{color:#2a1a12}
 <body>
 
 <nav class="nav" id="nav">
-  <a href="#top" class="logo">Zes't <small>Pâtisserie · Palmeraie</small></a>
+  <a href="#top" class="logo" aria-label="Zes't Pâtisserie"><img class="lg-w" src="photos/logo-blanc.png" alt="Zes't Pâtisserie"><img class="lg-g" src="photos/logo.png" alt=""></a>
   <ul>
-    <li><a href="#menu">Menu</a></li>
+    <li><a href="#menu">Nos créations</a></li>
+    <li><a href="#evenements">Sur mesure</a></li>
     <li><a href="#avis">Avis</a></li>
     <li><a href="#infos">Infos &amp; accès</a></li>
   </ul>
@@ -231,7 +250,7 @@ footer .logo{color:#2a1a12}
   <div class="bg next" id="bgB"></div>
   <div class="grain"></div>
 
-  <div class="bigword" id="bigword">CROISSANT</div>
+  <div class="bigword" id="bigword">CHOCOLAT</div>
   <div class="particles" id="particles"></div>
 
   <div class="stage">
@@ -241,8 +260,8 @@ footer .logo{color:#2a1a12}
 
   <div class="copy" id="copy" aria-live="polite">
     <div class="eyebrow anim">Zes't Pâtisserie · Abidjan</div>
-    <h1 class="title anim" id="title">Croissant Doré</h1>
-    <div class="tag anim" id="tag">Viennoiserie du matin</div>
+    <h1 class="title anim" id="title">Pains au Chocolat</h1>
+    <div class="tag anim" id="tag">Viennoiserie bicolore</div>
     <div class="price anim" id="price"></div>
     <p class="desc anim" id="desc"></p>
     <div class="ctas anim">
@@ -264,7 +283,7 @@ footer .logo{color:#2a1a12}
     </div>
   </aside>
 
-  <div class="counter"><b id="idx">01</b> / <span id="total">06</span></div>
+  <div class="counter"><b id="idx">01</b> / <span id="total">07</span></div>
   <div class="swipe-hint">← Swipez · une nouvelle saveur →</div>
 
   <div class="picker">
@@ -286,12 +305,33 @@ footer .logo{color:#2a1a12}
 <section class="block" id="menu">
   <div class="sec-head reveal">
     <div>
-      <div class="kicker">Menu &amp; plats populaires</div>
-      <h2>Du petit-déj <em>au goûter.</em></h2>
+      <div class="kicker">Nos créations</div>
+      <h2>Du petit-déj <em>aux grandes fêtes.</em></h2>
     </div>
-    <p class="lead">Croissants, pains au chocolat, brioches aux raisins, sandwichs œuf-jambon-fromage, jus frais et cafés. Touchez une carte pour la voir en grand.</p>
+    <p class="lead">Viennoiseries, tartes, bûches, mignardises salées et gâteaux sur mesure, faits dans notre atelier. Touchez une carte pour la voir en grand.</p>
   </div>
   <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ================= SUR MESURE ================= -->
+<section class="block" id="evenements" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div>
+      <div class="kicker">Sur mesure · L'atelier</div>
+      <h2>Vos moments, <em>notre savoir-faire.</em></h2>
+    </div>
+    <p class="lead">Mariages, anniversaires, fêtes de fin d'année : nos pâtissiers imaginent le gâteau de votre événement.</p>
+  </div>
+  <div class="crea reveal">
+    <figure class="big"><img src="photos/mariage.jpg" alt="Pièce montée de mariage blanche aux roses" loading="lazy"><figcaption>Gâteaux de mariage</figcaption></figure>
+    <figure><img src="photos/buche-cafe.jpg" alt="Bûche café et chocolat" loading="lazy"><figcaption>Bûches de fêtes</figcaption></figure>
+    <figure><img src="photos/praline.jpg" alt="Décoration d'une bûche à la poche" loading="lazy"><figcaption>Fait main</figcaption></figure>
+    <div class="txt">
+      <h3>Un gâteau pour votre événement&nbsp;? <em>Parlons-en.</em></h3>
+      <p>Dites-nous la date, le nombre d'invités et vos envies. Nous vous proposons une création à votre image.</p>
+      <div class="ctas"><a class="pill" href="tel:+2250759665959">Appeler le 07 59 66 59 59</a></div>
+    </div>
+  </div>
 </section>
 
 <!-- ================= AVIS ================= -->
@@ -362,7 +402,7 @@ footer .logo{color:#2a1a12}
 </section>
 
 <div class="cta-band reveal">
-  <h2>Une envie de croissant, <em>tout de suite&nbsp;?</em></h2>
+  <h2>Une envie de douceur, <em>tout de suite&nbsp;?</em></h2>
   <div class="ctas">
     <a class="pill" href="https://glovoapp.com/ci/fr/abidjan-nord/zes-t-abn" target="_blank" rel="noopener">Commander sur Glovo ↗</a>
     <a class="pill ghost" href="tel:+2250759665959">07 59 66 59 59</a>
@@ -370,96 +410,12 @@ footer .logo{color:#2a1a12}
 </div>
 
 <footer>
-  <div class="logo">Zes't <small>Pâtisserie · Palmeraie</small></div>
+  <div class="logo"><img src="photos/logo.png" alt="Zes't Pâtisserie"></div>
   <div>08 BP, Abidjan · 92CP+W2 · 07 59 66 59 59</div>
   <div>© <span id="yr"></span> Zes't Pâtisserie Palmeraie</div>
 </footer>
 
 <script>
-/* ================= ILLUSTRATIONS (SVG) ================= */
-const ART = {
-croissant(id){
-  const segs=[[52,224,26,18,-38],[348,224,26,18,38],[92,198,40,33,-26],[308,198,40,33,26],[140,177,52,49,-12],[260,177,52,49,12],[200,168,64,62,0]];
-  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-  <defs><radialGradient id="${id}g" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#ffe0a6"/><stop offset=".45" stop-color="#eba454"/><stop offset="1" stop-color="#a5561b"/></radialGradient></defs>
-  ${segs.map(([x,y,rx,ry,r])=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id}g)" stroke="#8a4515" stroke-opacity=".45" stroke-width="2"/>
-   <ellipse cx="${x-rx*.25}" cy="${y-ry*.5}" rx="${rx*.45}" ry="${ry*.16}" fill="#fff" opacity=".35"/>
-   <path d="M${x-rx*.7} ${y+ry*.15} Q${x} ${y-ry*.15} ${x+rx*.7} ${y+ry*.15}" stroke="#9b5219" stroke-opacity=".35" stroke-width="2" fill="none"/></g>`).join('')}
-  </svg>`;},
-painchoc(id){
-  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6be6c"/><stop offset=".55" stop-color="#d58434"/><stop offset="1" stop-color="#94501a"/></linearGradient></defs>
-  <rect x="48" y="150" width="44" height="30" rx="8" fill="#3a1c10"/><rect x="48" y="186" width="44" height="26" rx="8" fill="#4a2414"/>
-  <rect x="308" y="150" width="44" height="30" rx="8" fill="#3a1c10"/><rect x="308" y="186" width="44" height="26" rx="8" fill="#4a2414"/>
-  <rect x="70" y="100" width="260" height="140" rx="62" fill="url(#${id}g)" stroke="#8a4515" stroke-opacity=".4" stroke-width="2"/>
-  <path d="M92 150 Q200 118 308 150" stroke="#fff2d6" stroke-opacity=".45" stroke-width="4" fill="none"/>
-  <path d="M86 182 Q200 156 314 182" stroke="#8a4515" stroke-opacity=".35" stroke-width="3" fill="none"/>
-  <path d="M96 212 Q200 192 304 212" stroke="#8a4515" stroke-opacity=".3" stroke-width="3" fill="none"/>
-  <ellipse cx="170" cy="122" rx="70" ry="10" fill="#fff" opacity=".32"/>
-  <circle cx="230" cy="132" r="3" fill="#fff" opacity=".6"/><circle cx="250" cy="140" r="2" fill="#fff" opacity=".5"/>
-  </svg>`;},
-brioche(id){
-  let d='',pts=[];const T=Math.PI*2*3.1;
-  for(let t=0;t<=T;t+=.08){const r=8+96*(t/T);const x=200+r*Math.cos(t),y=160+r*Math.sin(t)*.92;d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
-  for(let t=1.4;t<T;t+=1.25){const r=8+96*(t/T)+7;pts.push([200+r*Math.cos(t),160+r*Math.sin(t)*.92]);}
-  return `<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-  <defs><radialGradient id="${id}g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffdca0"/><stop offset=".6" stop-color="#e09a4c"/><stop offset="1" stop-color="#a65a1c"/></radialGradient></defs>
-  <ellipse cx="200" cy="162" rx="120" ry="112" fill="url(#${id}g)" stroke="#8a4515" stroke-opacity=".4" stroke-width="2"/>
-  <path d="${d}" stroke="#97511b" stroke-opacity=".7" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="${d}" stroke="#fff3dc" stroke-opacity=".35" stroke-width="2" fill="none" transform="translate(-2 -3)"/>
-  ${pts.map(([x,y],i)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.5" ry="6" fill="#4a1f3d" transform="rotate(${i*40} ${x.toFixed(1)} ${y.toFixed(1)})"/><circle cx="${(x-2).toFixed(1)}" cy="${(y-2).toFixed(1)}" r="1.8" fill="#fff" opacity=".5"/>`).join('')}
-  <path d="M120 120 Q160 100 190 118 M210 210 Q250 228 282 200 M140 220 Q160 236 180 228" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>
-  </svg>`;},
-sandwich(id){
-  return `<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c477"/><stop offset="1" stop-color="#b8661f"/></linearGradient>
-  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5a050"/><stop offset="1" stop-color="#a65a1c"/></linearGradient></defs>
-  <path d="M64 222 Q200 282 336 222 L336 206 Q200 222 64 206 Z" fill="url(#${id}b)"/>
-  <path d="M60 196 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 L340 214 L60 214 Z" fill="#6cc24a"/>
-  <path d="M70 186 Q200 206 330 186 L332 200 Q200 220 68 200 Z" fill="#f08a9a"/>
-  <path d="M70 186 Q200 206 330 186" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none"/>
-  <path d="M66 172 L334 172 L320 190 L300 214 L288 190 L230 196 L218 222 L206 196 L130 196 L118 214 L106 192 L80 190 Z" fill="#ffd23f"/>
-  <g><ellipse cx="128" cy="168" rx="30" ry="12" fill="#fff"/><ellipse cx="128" cy="168" rx="12" ry="6" fill="#ffb01f"/>
-     <ellipse cx="200" cy="170" rx="30" ry="12" fill="#fff"/><ellipse cx="200" cy="170" rx="12" ry="6" fill="#ffb01f"/>
-     <ellipse cx="272" cy="168" rx="30" ry="12" fill="#fff"/><ellipse cx="272" cy="168" rx="12" ry="6" fill="#ffb01f"/></g>
-  <path d="M62 166 Q62 66 200 66 Q338 66 338 166 Q200 178 62 166 Z" fill="url(#${id}g)" stroke="#8a4515" stroke-opacity=".35" stroke-width="2"/>
-  <ellipse cx="160" cy="96" rx="64" ry="12" fill="#fff" opacity=".3"/>
-  ${[[140,110],[180,92],[220,104],[260,96],[200,130],[150,138],[250,130],[110,140],[290,140]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="#fff6e2" transform="rotate(${i*35-60} ${x} ${y})"/>`).join('')}
-  </svg>`;},
-jus(id){
-  return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c2"/><stop offset=".5" stop-color="#ff5d7e"/><stop offset="1" stop-color="#c7193f"/></linearGradient>
-  <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-  <rect x="214" y="6" width="16" height="150" rx="6" fill="#fff" transform="rotate(14 222 80)"/>
-  <rect x="214" y="6" width="16" height="150" rx="6" fill="none" stroke="#ff6b88" stroke-width="4" stroke-dasharray="10 12" transform="rotate(14 222 80)"/>
-  <path d="M132 126 Q200 40 268 126 Z" fill="#fff" opacity=".28" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-  <ellipse cx="180" cy="108" rx="26" ry="16" fill="#fff"/><ellipse cx="212" cy="98" rx="28" ry="20" fill="#fff"/><ellipse cx="236" cy="112" rx="22" ry="14" fill="#fff"/>
-  <path d="M170 92 q10 -6 18 2 M220 84 q10 -4 16 4" stroke="#ff5d7e" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M134 132 L266 132 L250 360 Q200 374 150 360 Z" fill="url(#${id}l)"/>
-  <path d="M134 132 L266 132 L250 360 Q200 374 150 360 Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
-  <path d="M146 140 L170 140 L162 350 L154 348 Z" fill="url(#${id}s)"/>
-  <rect x="124" y="120" width="152" height="16" rx="8" fill="#fff" opacity=".9"/>
-  <circle cx="160" cy="200" r="5" fill="#fff" opacity=".35"/><circle cx="236" cy="290" r="4" fill="#fff" opacity=".35"/><circle cx="226" cy="180" r="3" fill="#fff" opacity=".4"/>
-  <circle cx="200" cy="250" r="34" fill="#fff"/><circle cx="200" cy="250" r="28" fill="none" stroke="#c7193f" stroke-width="1.5"/>
-  <text x="200" y="256" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="18" fill="#c7193f">Zes't</text>
-  </svg>`;},
-cafe(id){
-  return `<svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f4ece2"/><stop offset="1" stop-color="#d9cbbb"/></linearGradient></defs>
-  <g stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round">
-   <path d="M170 92 q-16 -22 0 -44 q16 -22 0 -44"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></path>
-   <path d="M210 96 q-16 -22 0 -44 q16 -22 0 -44"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="1s" repeatCount="indefinite"/></path>
-   <path d="M250 92 q-16 -22 0 -44 q16 -22 0 -44"><animate attributeName="opacity" values="0;1;0" dur="3s" begin="2s" repeatCount="indefinite"/></path></g>
-  <ellipse cx="200" cy="290" rx="150" ry="30" fill="#efe5d8"/><ellipse cx="200" cy="284" rx="96" ry="14" fill="#d9cbbb"/>
-  <path d="M296 150 q58 0 50 48 q-8 40 -66 44" stroke="#efe5d8" stroke-width="20" fill="none" stroke-linecap="round"/>
-  <path d="M104 126 L296 126 Q292 258 200 280 Q108 258 104 126 Z" fill="url(#${id}c)"/>
-  <ellipse cx="200" cy="126" rx="96" ry="20" fill="#fff"/><ellipse cx="200" cy="128" rx="86" ry="15" fill="#6b351a"/>
-  <path d="M200 140 c-14 -10 -30 -8 -26 -2 c4 6 18 6 26 14 c8 -8 22 -8 26 -14 c4 -6 -12 -8 -26 2 z" fill="#e8bf8f"/>
-  <rect x="150" y="186" width="100" height="2" fill="#2a1a12" opacity=".12"/>
-  <text x="200" y="222" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="26" fill="#6b351a">Zes't</text>
-  </svg>`;}
-};
-
 const BITS = {
   crumb:c=>`<svg viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="17" ry="11" fill="${c||'#e9a14b'}"/><ellipse cx="15" cy="10" rx="7" ry="3" fill="#fff" opacity=".4"/></svg>`,
   choc:()=>`<svg viewBox="0 0 50 30"><rect x="2" y="2" width="46" height="26" rx="5" fill="#3a1c10"/><rect x="6" y="5" width="18" height="8" rx="2" fill="#5a2e1a"/><rect x="26" y="5" width="18" height="8" rx="2" fill="#5a2e1a"/></svg>`,
@@ -468,38 +424,39 @@ const BITS = {
   leaf:()=>`<svg viewBox="0 0 50 30"><path d="M2 15 Q22 -6 48 15 Q22 36 2 15 Z" fill="#6cc24a"/><path d="M4 15 L46 15" stroke="#3f8f2a" stroke-width="2"/></svg>`,
   bean:()=>`<svg viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="12" ry="17" fill="#5a2e1a"/><path d="M15 4 Q8 20 15 36" stroke="#2a130a" stroke-width="2.5" fill="none"/><ellipse cx="10" cy="12" rx="3" ry="5" fill="#fff" opacity=".2"/></svg>`,
   egg:()=>`<svg viewBox="0 0 40 30"><ellipse cx="20" cy="15" rx="18" ry="13" fill="#fff"/><circle cx="21" cy="15" r="7" fill="#ffb01f"/></svg>`,
+  lemon:()=>`<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#f3d23a"/><circle cx="22" cy="22" r="16" fill="#fff4b0"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M22 22 L${(22+14*Math.cos(a*Math.PI/180)).toFixed(1)} ${(22+14*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#f3d23a" stroke-width="2"/>`).join('')}</svg>`,
+  pearl:()=>`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#fff8ea"/><circle cx="11" cy="10" r="4" fill="#fff"/></svg>`,
   cheese:()=>`<svg viewBox="0 0 40 34"><path d="M2 30 L38 30 L38 12 L2 30 Z M38 12 L14 4 L2 30" fill="#ffd23f"/><circle cx="26" cy="22" r="3" fill="#e6b322"/><circle cx="33" cy="17" r="2" fill="#e6b322"/></svg>`
 };
 
-/* ================= PHOTOS & PRIX =================
-   Photos : déposez photos/<clé>.png (idéalement détourée, fond transparent).
-   Si la photo manque, l'illustration dessinée s'affiche à la place.
-   Prix : renseignez price (en FCFA) ; laissez null pour ne rien afficher. */
+/* ================= PRIX =================
+   Renseignez price (en FCFA) pour l'afficher ; null = rien d'affiché. */
 const fcfa=n=>n==null?'':n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' FCFA';
-function visual(s,id){
-  return `<img src="photos/${s.key}.png" alt="${s.name}" data-key="${s.key}" data-id="${id}" onerror="this.outerHTML=ART[this.dataset.key](this.dataset.id)">`;
-}
+const img=(s,cls='')=>`<img src="photos/${s.key}.jpg" alt="${s.alt}" ${cls}>`;
 
 /* ================= DATA ================= */
 const SLIDES = [
- {key:'croissant',price:null,name:'Croissant',title:'Croissant Doré',tag:'Viennoiserie du matin',word:'CROISSANT',
-  desc:"Feuilleté, doré et croustillant : le classique de nos petits-déjeuners, à déguster sur place avec un café ou à emporter.",
-  bg1:'#6e3410',bg2:'#c98040',accent:'#ffd08a',bits:['crumb','crumb','crumb','bean']},
- {key:'painchoc',price:null,name:'Pain au chocolat',title:'Pain au Chocolat',tag:'Le préféré des gourmands',word:'CHOCOLAT',
-  desc:"Pâte feuilletée et deux barres de chocolat fondant. Le plus cité de nos avis, et pour cause.",
-  bg1:'#2b130b',bg2:'#7a4128',accent:'#f2b27a',bits:['choc','choc','crumb','bean']},
- {key:'brioche',price:null,name:'Brioche aux raisins',title:'Brioche aux Raisins',tag:'Un plat populaire',word:'RAISINS',
-  desc:"Notre brioche moelleuse roulée en escargot, généreusement garnie de raisins. Parfaite pour le goûter.",
-  bg1:'#2f2470',bg2:'#8a76d8',accent:'#d9cdff',bits:['raisin','raisin','raisin','crumb']},
- {key:'sandwich',price:null,name:'Œuf Jambon Fromage',title:'Œuf Jambon Fromage',tag:'Le casse-croûte signature',word:'SALÉ',
-  desc:"Œuf, jambon, fromage fondant et salade fraîche dans un pain doré. Le bon casse-croûte, à prix abordable.",
-  bg1:'#1f4a22',bg2:'#6aa84a',accent:'#e6ff9a',bits:['leaf','leaf','egg','cheese']},
- {key:'jus',price:null,name:'Jus frais',title:'Jus Frais',tag:'Pressés chaque jour',word:'FRAIS',
-  desc:"Des jus de fruits frais, colorés et désaltérants, pour accompagner vos viennoiseries.",
+ {key:'painchoc',price:null,name:'Pains au chocolat',title:'Pains au Chocolat',tag:'Viennoiserie bicolore',word:'CHOCOLAT',alt:'Pains au chocolat feuilletés bicolores',
+  desc:"Pâte feuilletée striée de chocolat, dorée au four. Les pains au chocolat sont parmi les plus cités dans nos avis.",
+  bg1:'#2b130b',bg2:'#7a4128',accent:'#f2b27a',bits:['choc','crumb','choc','crumb']},
+ {key:'citron',price:null,name:'Tarte au citron',title:'Tarte au Citron',tag:'Notre signature',word:'CITRON',alt:'Tartelette au citron meringuée et zestes',
+  desc:"Crème citron acidulée, meringue en dôme et zestes frais sur une pâte sablée. Le citron, c'est notre signature.",
+  bg1:'#1f4434',bg2:'#4f8a5f',accent:'#f3dc6b',bits:['lemon','leaf','lemon','leaf']},
+ {key:'fraise',price:null,name:'Bûche fraise',title:'Bûche Fraise',tag:'Glaçage miroir · fruits frais',word:'FRAISE',alt:'Bûche fraise au glaçage rose décorée à la main',
+  desc:"Glaçage rose brillant, chantilly et fraises fraîches posées à la main sur un biscuit croustillant.",
   bg1:'#9a1636',bg2:'#ff7090',accent:'#ffe0e6',bits:['strawberry','strawberry','strawberry','leaf']},
- {key:'cafe',price:null,name:'Café',title:'Café Gourmand',tag:'Pour travailler au calme',word:'CAFÉ',
-  desc:"Un bon café dans un cadre calme et agréable. Nos clients viennent même y travailler.",
-  bg1:'#18223d',bg2:'#4f6491',accent:'#ffd59a',bits:['bean','bean','bean','crumb']}
+ {key:'tiramisu',price:null,name:'Bûche tiramisu café',title:'Tiramisu Café',tag:'Édition fêtes',word:'TIRAMISU',alt:'Bûche tiramisu café saupoudrée de cacao',
+  desc:"Mousse au café, crème légère et cacao sur un croustillant doré. La bûche des fêtes pour les amateurs de café.",
+  bg1:'#3a2116',bg2:'#9a6a4a',accent:'#f3cfa3',bits:['bean','crumb','bean','crumb']},
+ {key:'sale',price:null,name:'Le salé',title:'Le Salé',tag:'Mignardises salées',word:'SALÉ',alt:'Mini-burgers et sandwichs au saumon',
+  desc:"Mini-burgers, sandwichs au saumon, quiches et mini-pizzas : une collection de mignardises pensée pour vos réceptions.",
+  bg1:'#8a3a14',bg2:'#e08a45',accent:'#ffe2b0',bits:['leaf','cheese','leaf','cheese']},
+ {key:'cookies',price:null,name:'Cookies',title:'Cookies & Boissons',tag:'La pause gourmande',word:'COOKIES',alt:'Cookies aux pépites de chocolat et boissons glacées',
+  desc:"Cookies aux pépites de chocolat et boissons glacées au chocolat, pour un goûter entre amis ou une pause au travail.",
+  bg1:'#18223d',bg2:'#4f6491',accent:'#ffd59a',bits:['choc','crumb','choc','crumb']},
+ {key:'mariage',price:null,name:'Gâteaux sur mesure',title:'Gâteaux sur Mesure',tag:'Mariages · anniversaires',word:'MARIAGE',alt:'Pièce montée de mariage blanche aux roses',
+  desc:"Pièces montées, gâteaux de mariage et d'anniversaire personnalisés. Appelez-nous pour votre événement.",
+  bg1:'#6e5330',bg2:'#c9a46c',accent:'#fff3d6',bits:['pearl','pearl','pearl','pearl']}
 ];
 
 /* particle slots: [left%, top%, size px, blur?] */
@@ -512,8 +469,8 @@ let cur=-1,front=bgA,back=bgB,timer,busy=false;const DUR=6000;
 $('#total').textContent=String(SLIDES.length).padStart(2,'0');
 
 SLIDES.forEach((s,i)=>{
-  const b=document.createElement('button');b.className='thumb';b.style.setProperty('--c',`linear-gradient(140deg,${s.bg2},${s.bg1})`);
-  b.setAttribute('role','tab');b.setAttribute('aria-label',s.name);b.innerHTML=visual(s,'t'+i);b.onclick=()=>go(i);thumbs.appendChild(b);
+  const b=document.createElement('button');b.className='thumb';
+  b.setAttribute('role','tab');b.setAttribute('aria-label',s.name);b.innerHTML=img(s);b.onclick=()=>go(i);thumbs.appendChild(b);
 });
 
 function paintBg(el,s){el.style.background=`radial-gradient(120% 90% at 50% 55%,${s.bg2} 0%,${s.bg1} 72%)`;}
@@ -527,7 +484,7 @@ function go(i,dir){
   // product
   const old=host.querySelector('.product');
   if(old){old.classList.toggle('rev',rev);old.classList.add('leave');setTimeout(()=>old.remove(),900);}
-  const p=document.createElement('div');p.className='product enter'+(rev?' rev':'');p.innerHTML=visual(s,'p'+i+Date.now());host.appendChild(p);
+  const p=document.createElement('div');p.className='product enter'+(rev?' rev':'');p.innerHTML=`<div class="frame">${img(s)}</div>`;host.appendChild(p);
   requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('enter','rev')));
   // copy + word + particles
   copy.classList.add('out');word.classList.add('out');parts.classList.add('out');
@@ -554,10 +511,10 @@ paintBg(bgA,SLIDES[0]);go(0);
 
 /* ================= MENU GRID ================= */
 const grid=$('#menuGrid');
-SLIDES.forEach((s,i)=>{
-  const c=document.createElement('button');c.className='card reveal'+(i===2||i===3?' popular':'');
+SLIDES.slice(0,6).forEach((s,i)=>{
+  const c=document.createElement('button');c.className='card reveal'+(i===0?' popular':'');
   c.style.setProperty('--b1',s.bg1);c.style.setProperty('--b2',s.bg2);
-  c.innerHTML=`<div class="ghost-word">${s.word}</div><div class="art">${visual(s,'m'+i)}</div>
+  c.innerHTML=`<div class="ghost-word">${s.word}</div><div class="art">${img(s,'loading="lazy"')}</div>
     <small>${s.tag}</small><div><h3>${s.title}</h3>${s.price!=null?`<div class="cprice">${fcfa(s.price)}</div>`:''}<span class="go">Voir en grand →</span></div>`;
   c.onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>go(i),350);};
   grid.appendChild(c);
