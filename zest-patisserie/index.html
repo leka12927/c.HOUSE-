@@ -123,7 +123,12 @@ h2 em{font-weight:500;color:#b0632a}
 .card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 30px 50px -20px rgba(60,25,5,.45)}
 .card .art{position:absolute;right:-6%;top:6%;width:66%;transition:transform .6s var(--ease)}
 .card:hover .art{transform:scale(1.08) rotate(-6deg)}
-.card .art svg{width:100%;height:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))}
+.card .art svg,.card .art img{width:100%;height:auto;filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))}
+.product img{width:86%;height:auto;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
+.thumb img{width:82%;height:82%;object-fit:contain}
+.price{display:inline-block;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:30px}
+.price:empty{display:none}
+.card .cprice{position:relative;font-family:var(--serif);font-weight:600;font-size:20px;margin-top:6px}
 .card .ghost-word{position:absolute;left:18px;bottom:-14px;font-family:var(--serif);font-weight:800;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.18);pointer-events:none}
 .card small{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.8;position:relative}
 .card h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:32px;line-height:1;position:relative;max-width:60%}
@@ -238,6 +243,7 @@ footer .logo{color:#2a1a12}
     <div class="eyebrow anim">Zes't Pâtisserie · Abidjan</div>
     <h1 class="title anim" id="title">Croissant Doré</h1>
     <div class="tag anim" id="tag">Viennoiserie du matin</div>
+    <div class="price anim" id="price"></div>
     <p class="desc anim" id="desc"></p>
     <div class="ctas anim">
       <a class="pill" href="https://glovoapp.com/ci/fr/abidjan-nord/zes-t-abn" target="_blank" rel="noopener">Commander sur Glovo</a>
@@ -465,24 +471,33 @@ const BITS = {
   cheese:()=>`<svg viewBox="0 0 40 34"><path d="M2 30 L38 30 L38 12 L2 30 Z M38 12 L14 4 L2 30" fill="#ffd23f"/><circle cx="26" cy="22" r="3" fill="#e6b322"/><circle cx="33" cy="17" r="2" fill="#e6b322"/></svg>`
 };
 
+/* ================= PHOTOS & PRIX =================
+   Photos : déposez photos/<clé>.png (idéalement détourée, fond transparent).
+   Si la photo manque, l'illustration dessinée s'affiche à la place.
+   Prix : renseignez price (en FCFA) ; laissez null pour ne rien afficher. */
+const fcfa=n=>n==null?'':n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' FCFA';
+function visual(s,id){
+  return `<img src="photos/${s.key}.png" alt="${s.name}" data-key="${s.key}" data-id="${id}" onerror="this.outerHTML=ART[this.dataset.key](this.dataset.id)">`;
+}
+
 /* ================= DATA ================= */
 const SLIDES = [
- {key:'croissant',name:'Croissant',title:'Croissant Doré',tag:'Viennoiserie du matin',word:'CROISSANT',
+ {key:'croissant',price:null,name:'Croissant',title:'Croissant Doré',tag:'Viennoiserie du matin',word:'CROISSANT',
   desc:"Feuilleté, doré et croustillant : le classique de nos petits-déjeuners, à déguster sur place avec un café ou à emporter.",
   bg1:'#6e3410',bg2:'#c98040',accent:'#ffd08a',bits:['crumb','crumb','crumb','bean']},
- {key:'painchoc',name:'Pain au chocolat',title:'Pain au Chocolat',tag:'Le préféré des gourmands',word:'CHOCOLAT',
+ {key:'painchoc',price:null,name:'Pain au chocolat',title:'Pain au Chocolat',tag:'Le préféré des gourmands',word:'CHOCOLAT',
   desc:"Pâte feuilletée et deux barres de chocolat fondant. Le plus cité de nos avis, et pour cause.",
   bg1:'#2b130b',bg2:'#7a4128',accent:'#f2b27a',bits:['choc','choc','crumb','bean']},
- {key:'brioche',name:'Brioche aux raisins',title:'Brioche aux Raisins',tag:'Un plat populaire',word:'RAISINS',
+ {key:'brioche',price:null,name:'Brioche aux raisins',title:'Brioche aux Raisins',tag:'Un plat populaire',word:'RAISINS',
   desc:"Notre brioche moelleuse roulée en escargot, généreusement garnie de raisins. Parfaite pour le goûter.",
   bg1:'#2f2470',bg2:'#8a76d8',accent:'#d9cdff',bits:['raisin','raisin','raisin','crumb']},
- {key:'sandwich',name:'Œuf Jambon Fromage',title:'Œuf Jambon Fromage',tag:'Le casse-croûte signature',word:'SALÉ',
+ {key:'sandwich',price:null,name:'Œuf Jambon Fromage',title:'Œuf Jambon Fromage',tag:'Le casse-croûte signature',word:'SALÉ',
   desc:"Œuf, jambon, fromage fondant et salade fraîche dans un pain doré. Le bon casse-croûte, à prix abordable.",
   bg1:'#1f4a22',bg2:'#6aa84a',accent:'#e6ff9a',bits:['leaf','leaf','egg','cheese']},
- {key:'jus',name:'Jus frais',title:'Jus Frais',tag:'Pressés chaque jour',word:'FRAIS',
+ {key:'jus',price:null,name:'Jus frais',title:'Jus Frais',tag:'Pressés chaque jour',word:'FRAIS',
   desc:"Des jus de fruits frais, colorés et désaltérants, pour accompagner vos viennoiseries.",
   bg1:'#9a1636',bg2:'#ff7090',accent:'#ffe0e6',bits:['strawberry','strawberry','strawberry','leaf']},
- {key:'cafe',name:'Café',title:'Café Gourmand',tag:'Pour travailler au calme',word:'CAFÉ',
+ {key:'cafe',price:null,name:'Café',title:'Café Gourmand',tag:'Pour travailler au calme',word:'CAFÉ',
   desc:"Un bon café dans un cadre calme et agréable. Nos clients viennent même y travailler.",
   bg1:'#18223d',bg2:'#4f6491',accent:'#ffd59a',bits:['bean','bean','bean','crumb']}
 ];
@@ -498,7 +513,7 @@ $('#total').textContent=String(SLIDES.length).padStart(2,'0');
 
 SLIDES.forEach((s,i)=>{
   const b=document.createElement('button');b.className='thumb';b.style.setProperty('--c',`linear-gradient(140deg,${s.bg2},${s.bg1})`);
-  b.setAttribute('role','tab');b.setAttribute('aria-label',s.name);b.innerHTML=ART[s.key]('t'+i);b.onclick=()=>go(i);thumbs.appendChild(b);
+  b.setAttribute('role','tab');b.setAttribute('aria-label',s.name);b.innerHTML=visual(s,'t'+i);b.onclick=()=>go(i);thumbs.appendChild(b);
 });
 
 function paintBg(el,s){el.style.background=`radial-gradient(120% 90% at 50% 55%,${s.bg2} 0%,${s.bg1} 72%)`;}
@@ -512,12 +527,12 @@ function go(i,dir){
   // product
   const old=host.querySelector('.product');
   if(old){old.classList.toggle('rev',rev);old.classList.add('leave');setTimeout(()=>old.remove(),900);}
-  const p=document.createElement('div');p.className='product enter'+(rev?' rev':'');p.innerHTML=ART[s.key]('p'+i+Date.now());host.appendChild(p);
+  const p=document.createElement('div');p.className='product enter'+(rev?' rev':'');p.innerHTML=visual(s,'p'+i+Date.now());host.appendChild(p);
   requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('enter','rev')));
   // copy + word + particles
   copy.classList.add('out');word.classList.add('out');parts.classList.add('out');
   setTimeout(()=>{
-    $('#title').textContent=s.title;$('#tag').textContent=s.tag;$('#desc').textContent=s.desc;word.textContent=s.word;
+    $('#title').textContent=s.title;$('#tag').textContent=s.tag;$('#price').textContent=fcfa(s.price);$('#desc').textContent=s.desc;word.textContent=s.word;
     parts.innerHTML=SLOTS.map(([l,t,sz,bl],k)=>{const type=s.bits[k%s.bits.length];
       return `<div class="pt${bl?' blur':''}" style="left:${l}%;top:${t}%;width:${sz}px;--d:${6+k%4}s;--dl:-${k*.7}s;--r:${(k*47)%360}deg;--dx:${(k%2?1:-1)*(8+k*2)}px;--dy:${-14-k*2}px">${BITS[type]()}</div>`;}).join('');
     requestAnimationFrame(()=>{copy.classList.remove('out');word.classList.remove('out');parts.classList.remove('out');});
@@ -542,8 +557,8 @@ const grid=$('#menuGrid');
 SLIDES.forEach((s,i)=>{
   const c=document.createElement('button');c.className='card reveal'+(i===2||i===3?' popular':'');
   c.style.setProperty('--b1',s.bg1);c.style.setProperty('--b2',s.bg2);
-  c.innerHTML=`<div class="ghost-word">${s.word}</div><div class="art">${ART[s.key]('m'+i)}</div>
-    <small>${s.tag}</small><div><h3>${s.title}</h3><span class="go">Voir en grand →</span></div>`;
+  c.innerHTML=`<div class="ghost-word">${s.word}</div><div class="art">${visual(s,'m'+i)}</div>
+    <small>${s.tag}</small><div><h3>${s.title}</h3>${s.price!=null?`<div class="cprice">${fcfa(s.price)}</div>`:''}<span class="go">Voir en grand →</span></div>`;
   c.onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>go(i),350);};
   grid.appendChild(c);
 });

@@ -1,0 +1,3 @@
+Déposez ici les photos des produits, au format PNG (de préférence détourées, fond transparent) :
+  croissant.png   painchoc.png   brioche.png   sandwich.png   jus.png   cafe.png
+Une photo absente est remplacée automatiquement par l'illustration dessinée.
