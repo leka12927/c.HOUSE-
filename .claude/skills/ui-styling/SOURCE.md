@@ -1,0 +1,1 @@
+Vendored from https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (.claude/skills/ui-styling) at commit 813772fca40395c162d07851e652ce9f01d1c0f1, v2.15.0. License: see LICENSE or LICENSE.txt in this folder.
