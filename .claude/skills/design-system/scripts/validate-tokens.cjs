@@ -131,22 +131,9 @@ function scanFile(filePath) {
   const lines = content.split('\n');
   const violations = [];
 
-  let inBlockComment = false;
-
   lines.forEach((line, index) => {
-    const trimmed = line.trim();
-
-    // Skip comments, including every line of a block comment that opens at the
-    // start of a line (JSDoc, license headers, commented-out CSS).
-    if (inBlockComment) {
-      if (trimmed.includes('*/')) inBlockComment = false;
-      return;
-    }
-    if (trimmed.startsWith('/*')) {
-      if (!trimmed.includes('*/', 2)) inBlockComment = true;
-      return;
-    }
-    if (trimmed.startsWith('//')) {
+    // Skip comments
+    if (line.trim().startsWith('//') || line.trim().startsWith('/*')) {
       return;
     }
 

@@ -60,8 +60,7 @@ function resolveReference(value, tokens) {
     result = result?.[key];
   }
 
-  // 0 and "" are token values too, so test for the key, not a truthy value.
-  if (result?.$value !== undefined) {
+  if (result?.$value) {
     return resolveReference(result.$value, tokens);
   }
 
@@ -98,17 +97,6 @@ function flattenTokens(obj, tokens, prefix = [], result = {}) {
   return result;
 }
 
-// A theme replaces individual token definitions and inherits sibling tokens.
-function overlayTokens(base, overrides) {
-  const merged = { ...base };
-  for (const [key, value] of Object.entries(overrides)) {
-    merged[key] = value && typeof value === 'object' && value.$value === undefined
-      ? overlayTokens(merged[key], value)
-      : value;
-  }
-  return merged;
-}
-
 /**
  * Generate CSS output
  */
@@ -116,6 +104,7 @@ function generateCSS(tokens) {
   const primitive = flattenTokens(tokens.primitive || {}, tokens, ['primitive']);
   const semantic = flattenTokens(tokens.semantic || {}, tokens, []);
   const component = flattenTokens(tokens.component || {}, tokens, []);
+  const darkSemantic = flattenTokens(tokens.dark?.semantic || {}, tokens, []);
 
   let css = `/* Design Tokens - Auto-generated */
 /* Do not edit directly - modify tokens.json instead */
@@ -136,23 +125,11 @@ ${Object.entries(component).map(([k, v]) => `  ${k}: ${v};`).join('\n')}
 }
 `;
 
-  if (tokens.dark?.semantic) {
-    const darkTokens = { ...tokens, semantic: overlayTokens(tokens.semantic, tokens.dark.semantic) };
-    const darkValues = flattenTokens(tokens.dark.semantic, darkTokens);
-    const lightValues = { ...semantic, ...component };
-    // Aliases are emitted as literals. Re-resolve them against the themed
-    // definitions so the same .dark rule also works on a nested container.
-    const themed = flattenTokens(darkTokens.semantic, darkTokens);
-    flattenTokens(tokens.component || {}, darkTokens, [], themed);
-    for (const [name, value] of Object.entries(themed)) {
-      if (value !== lightValues[name]) darkValues[name] = value;
-    }
-
-    if (Object.keys(darkValues).length === 0) return css;
+  if (Object.keys(darkSemantic).length > 0) {
     css += `
 /* === DARK MODE === */
 .dark {
-${Object.entries(darkValues).map(([k, v]) => `  ${k}: ${v};`).join('\n')}
+${Object.entries(darkSemantic).map(([k, v]) => `  ${k}: ${v};`).join('\n')}
 }
 `;
   }

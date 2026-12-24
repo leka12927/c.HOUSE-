@@ -151,14 +151,13 @@ Before detailed review, verify:
 ## Automation Support
 
 The `validate-asset.cjs` script can auto-check:
-- Minimum dimensions (PNG, JPEG, GIF, WebP)
+- Color palette compliance
+- Minimum dimensions
 - File format/size
 - Naming convention
-- Manifest registration
+- Basic metadata
 
-For color palette compliance, use `extract-colors.cjs`.
-
-Run: `node scripts/validate-asset.cjs <asset-path>`
+Run: `node .claude/skills/brand/scripts/validate-asset.cjs <asset-path>`
 
 ## Archival
 

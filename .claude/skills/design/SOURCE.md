@@ -1,1 +1,1 @@
-Vendored from https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (.claude/skills/design) at commit 813772fca40395c162d07851e652ce9f01d1c0f1, v2.15.0. License: see LICENSE or LICENSE.txt in this folder.
+Installed with the npm package ui-ux-pro-max-cli 2.15.0 (`uipro init --ai claude`), from https://github.com/nextlevelbuilder/ui-ux-pro-max-skill. License: see LICENSE in this folder.
